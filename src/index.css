@@ -5,8 +5,8 @@
 
 :root {
   /* 색 */
-  --color-primary: #7C3AED;      /* 보라: 버튼, 가격, 선택된 탭 */
-  --color-primary-dark: #6D28D9; /* 버튼에 마우스를 올렸을 때 */
+  --color-primary: #b43e3e;      /* 보라: 버튼, 가격, 선택된 탭 */
+  --color-primary-dark: #A52A2A; /* 버튼에 마우스를 올렸을 때 */
   --color-text: #1F1F2E;         /* 기본 글자 */
   --color-sub: #475569;          /* 메뉴, 탭 글자 */
   --color-muted: #64748B;        /* 설명 글자 */
