@@ -1,26 +1,17 @@
-import React, { useState } from 'react'
-import { menus, categories } from '../data/menus'
-import { Link,useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
+import { menus, categories } from '../data/menus.ts'
+import type { Tab } from '../type.ts'
 
 const MenuPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const selected = searchParams.get('category')
+  const category = categories.find(tab => tab === selected) ?? '전체'
 
-  const [searchParams,setSearchParams]=useSearchParams()
-  const category =searchParams.get("category") ||"전체"
-  const selectCategory=(c)=>{
-    console.log(c);
-    
-    if(c==='전체'){
-      setSearchParams({})
-    }else{
-    setSearchParams({category:c})
-    }
+  const selectCategory = (tab: Tab) => {
+    setSearchParams(tab === '전체' ? {} : { category: tab })
   }
 
-
-
-
-  const showMenus =
-    category == '전체' ? menus : menus.filter((m) => m.category == category)
+  const showMenus = category === '전체' ? menus : menus.filter(m => m.category === category)
 
   return (
     <div>
@@ -40,7 +31,7 @@ const MenuPage = () => {
       <ul className="menu-grid">
         {showMenus.map((m) => (
           <li key={m.id} className='menu-card'>
-            <Link to={`/menu/${m.id}`}>
+            <Link to={{ pathname: `/menu/${m.id}`, search: searchParams.toString() }}>
               <p className="image" style={{ backgroundColor: m.color }}>
                 {m.emoji}
               </p>

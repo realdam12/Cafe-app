@@ -377,6 +377,12 @@
     text-align: center;
 }
 
+.cart-list .remove-btn{
+    background: none;
+    border:none;
+    color: var(--color-muted);
+}
+
 // ----- 빈 화면 (없는 메뉴 · 빈 장바구니 · 404) -----
 .empty {
     padding: 80px 0;
@@ -393,6 +399,8 @@
     font-size: 64px;
     margin: 0;
 }
+
+
 
 // ----- DonePage (STEP 5) -----
 .done {
@@ -430,4 +438,38 @@
     color: var(--color-muted);
     font-size: 15px;
     line-height: 1.6;
+}
+
+.remove-btn {
+    width: 29px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid #888;
+    border-radius: 2px;
+    background: #f1f1f1;
+    color: var(--color-text);
+    font-size: 16px;
+    line-height: 1;
+
+    &:hover {
+        color: var(--color-primary);
+        border-color: var(--color-primary);
+    }
+}
+
+@media (max-width: 399px) {
+    .cart-item {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .cart-item .qty {
+        gap: 4px;
+
+        button {
+            width: 28px;
+            height: 28px;
+        }
+    }
 }

@@ -1,15 +1,13 @@
-import React from 'react'
 import { useLocation, Link, Navigate } from 'react-router'
 
-const DonePage = () => {
-    const location = useLocation()
-    const order = location.state
-    
-    if(!order){
-        return <Navigate to='/' replace/>
-    }
-    const {count,total}=location.state
+import type { OrderInfo } from '../type.ts'
 
+const DonePage = () => {
+    const order: OrderInfo | null = useLocation().state
+    if (!order || typeof order.count !== 'number' || typeof order.total !== 'number') {
+        return <Navigate to="/" replace />
+    }
+    const { count, total } = order
 
     return (
         <section className='done'>
@@ -19,7 +17,7 @@ const DonePage = () => {
                 총 <strong>{count}</strong>개 {total.toLocaleString()}원
             </p>
             <p className="done-text">
-                음료가 준비되면 불러드릴께요.
+                주문하신 메뉴가 준비되면 불러드릴게요.
                 <br />
                 잠시만 기다려 주세요.
             </p>

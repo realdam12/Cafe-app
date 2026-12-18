@@ -1,12 +1,19 @@
-import React, { useState } from 'react'
-import { useParams, Link, useNavigate } from 'react-router'
-import { menus } from '../data/menus'
+import { useState } from 'react'
+import { useParams, useLocation, Link, useNavigate } from 'react-router'
+import { menus } from '../data/menus.ts'
 
-const DetailPage = ({ onAdd }) => {
+import type { Menu } from '../type.ts'
+
+type DetailPageProps = {
+    onAdd: (menu: Menu, count: number) => void
+}
+
+const DetailPage = ({ onAdd }: DetailPageProps) => {
+    const { search } = useLocation()
     const { id } = useParams()
     const [count, setCount] = useState(1)
     const navigate = useNavigate()
-    const menu = menus.find((m) => m.id == Number(id))
+    const menu = menus.find((m) => m.id === Number(id))
     if (!menu) {
         return (
             <div className='empty'>
@@ -22,7 +29,7 @@ const DetailPage = ({ onAdd }) => {
     return (
         <>
             <p className="back">
-                <Link to={-1}>‹ 메뉴로 돌아가기</Link>
+                <Link to={{ pathname: '/', search }}>‹ 메뉴로 돌아가기</Link>
             </p>
             <section className='detail'>
                 <p className="image" style={{ backgroundColor: menu.color }}>
