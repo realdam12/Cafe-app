@@ -1,26 +1,24 @@
-import { Link, useNavigate } from 'react-router'
-import type { CartItem, OrderInfo } from '../type.ts'
+import { Link ,useNavigate} from 'react-router'
+import { useCart } from '../contexts/CartContext'
 
-type CartPageProps = {
-  cart: CartItem[]
-  onChangeCount: (id: number, delta: 1 | -1) => void
-  onRemove: (id: number) => void
-  onClear: () => void
-}
-
-const CartPage = ({ cart, onChangeCount, onRemove, onClear }: CartPageProps) => {
-  const navigate = useNavigate()
+const CartPage = () => {
+ const {cart,changeCount,removeFromCart,clearCart}=useCart()
+  const navigate=useNavigate()
   const totalCount = cart.reduce((sum, item) => sum + item.count, 0)
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.count, 0)
 
-  const handleOrder = () => {
-    const order: OrderInfo = { count: totalCount, total: totalPrice }
-    navigate('/done', { state: order })
-    onClear()
+  const handleOrder=()=>{
+    navigate('/done',{
+      state:{
+        count:totalCount,
+        total:totalPrice
+      }
+    })
+    clearCart()
   }
 
-  if (cart.length === 0) {
-    return (
+  if(cart.length==0){
+    return(
       <div className='empty'>
         <p className="empty-icon">🛒</p>
         <p>장바구니가 비어 있어요</p>
@@ -39,17 +37,17 @@ const CartPage = ({ cart, onChangeCount, onRemove, onClear }: CartPageProps) => 
               <p className="thumb" style={{ backgroundColor: item.color }}>{item.emoji}</p>
               <div className="info">
                 <h2 className="name">{item.name}</h2>
-                <p className="option">{item.price.toLocaleString()}원</p>
-                <div className="qty">
-                  <button aria-label={`${item.name} 수량 줄이기`} onClick={() => onChangeCount(item.id, -1)}>−</button>
-                  <span>{item.count}</span>
-                  <button aria-label={`${item.name} 수량 늘리기`} onClick={() => onChangeCount(item.id, 1)}>+</button>
+                <p className="option">{item.price.toLocaleString()}원 </p>
+                <div className="qty small">
+                  <button onClick={()=>changeCount(item.id, -1)}>-</button>
+                  <span> {item.count}</span>
+                  <button onClick={()=>changeCount(item.id, 1)}>+</button>
                 </div>
               </div>
               <p className="item-price">
-                {(item.price * item.count).toLocaleString()}원
+                {(item.price*item.count).toLocaleString()}원
               </p>
-              <button className="remove-btn" aria-label={`${item.name} 삭제`} onClick={() => onRemove(item.id)}>×</button>
+              <button className='remove-btn'  onClick={()=>removeFromCart(item.id)} aria-label='빼기'>X</button>
             </li>
           ))}
         </ul>

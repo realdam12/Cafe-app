@@ -1,14 +1,12 @@
 import { Outlet } from 'react-router'
-import Header from './Header.tsx'
+import Header from './Header'
 
-type LayoutProps = { cartCount: number }
-
-const Layout = ({ cartCount }: LayoutProps) => {
+const Layout = () => {
   return (
     <div>
-        <Header cartCount={cartCount}/>
+        <Header/>
         <main className="content">
-            <Outlet />
+            <Outlet/>
         </main>
     </div>
   )

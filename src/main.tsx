@@ -1,13 +1,13 @@
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+import App from './App'
 import { BrowserRouter } from 'react-router'
+import { CartProvider } from './contexts/CartContext'
 
-const root = document.getElementById('root')
-if (!root) throw new Error('Missing #root element')
-
-createRoot(root).render(
+createRoot(document.getElementById('root')!).render(
   <BrowserRouter>
-    <App />
+    <CartProvider>
+      <App />
+    </CartProvider>
   </BrowserRouter>,
 )
